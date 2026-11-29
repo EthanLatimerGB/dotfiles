@@ -1,46 +1,33 @@
+vim.pack.add({ "https://github.com/NMAC427/guess-indent.nvim" })
+require("guess-indent").setup({})
+
+vim.pack.add({ "https://github.com/m4xshen/autoclose.nvim" })
+require("autoclose").setup({
+    keys = {
+        ["("] = { escape = false, close = true, pair = "()" },
+        ["["] = { escape = false, close = true, pair = "[]" },
+        ["{"] = { escape = false, close = true, pair = "{}" },
+
+        [">"] = { escape = true, close = false, pair = "<>" },
+        [")"] = { escape = true, close = false, pair = "()" },
+        ["]"] = { escape = true, close = false, pair = "[]" },
+        ["}"] = { escape = true, close = false, pair = "{}" },
+
+        ['"'] = { escape = true, close = true, pair = '""' },
+        ["'"] = { escape = true, close = true, pair = "''" },
+        ["`"] = { escape = true, close = true, pair = "``" },
+    },
+    options = {
+        disabled_filetypes = { "text" },
+        disable_when_touch = false,
+        touch_regex = "[%w(%[{]",
+        pair_spaces = false,
+        auto_indent = true,
+        disable_command_mode = false,
+    },
+})
+
 require("lazy").setup({
-    {
-        -- Detect tabstop and shiftwidth automatically
-        "NMAC427/guess-indent.nvim",
-        config = function()
-            require("guess-indent").setup({})
-        end,
-    },
-    {
-        "m4xshen/autoclose.nvim",
-        config = function()
-            require("autoclose").setup({
-                keys = {
-                    ["("] = { escape = false, close = true, pair = "()" },
-                    ["["] = { escape = false, close = true, pair = "[]" },
-                    ["{"] = { escape = false, close = true, pair = "{}" },
-
-                    [">"] = { escape = true, close = false, pair = "<>" },
-                    [")"] = { escape = true, close = false, pair = "()" },
-                    ["]"] = { escape = true, close = false, pair = "[]" },
-                    ["}"] = { escape = true, close = false, pair = "{}" },
-
-                    ['"'] = { escape = true, close = true, pair = '""' },
-                    ["'"] = { escape = true, close = true, pair = "''" },
-                    ["`"] = { escape = true, close = true, pair = "``" },
-                },
-                options = {
-                    disabled_filetypes = { "text" },
-                    disable_when_touch = false,
-                    touch_regex = "[%w(%[{]",
-                    pair_spaces = false,
-                    auto_indent = true,
-                    disable_command_mode = false,
-                },
-            })
-        end,
-    },
-
-    { -- Simple Git utility, but Gitsigns is used much more
-        "tpope/vim-fugitive",
-    },
-
-    { "mrcjkb/haskell-tools.nvim", version = "^6", lazy = false },
 
     { -- Adds git related signs to the gutter, as well as utilities for managing changes
         "lewis6991/gitsigns.nvim",
